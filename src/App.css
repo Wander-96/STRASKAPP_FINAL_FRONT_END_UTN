@@ -317,7 +317,7 @@ body {
 }
 
 /* =========================================
-   GRILLA Y TARJETAS CUADRADAS
+   GRILLA Y TARJETAS
    ========================================= */
 .product-list {
     display: grid;
@@ -340,7 +340,8 @@ body {
     overflow: hidden;
     box-shadow: var(--card-shadow);
     transition: all 0.3s ease;
-    aspect-ratio: 1 / 1;
+    /* CAMBIO SENIOR: Eliminamos el aspect-ratio y usamos height 100% */
+    height: 100%; 
     display: flex;
     flex-direction: column;
 }
@@ -353,8 +354,10 @@ body {
 
 .card-image-container {
     width: 100%;
-    height: 40%;
+    /* CAMBIO SENIOR: Altura fija para que la foto no se aplaste */
+    height: 180px; 
     background-color: #eee;
+    flex-shrink: 0;
 }
 
 .card-image {
@@ -470,11 +473,9 @@ body {
         grid-template-columns: 1fr;
     }
 
-    .product-card {
-        aspect-ratio: auto;
-    }
-
+    /* Como eliminamos aspect-ratio de la clase principal, no necesitamos sobreescribirlo aquí */
+    
     .card-image-container {
-        height: 200px;
+        height: 200px; /* En móviles queda ligeramente más alta la foto */
     }
 }
