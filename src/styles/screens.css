@@ -218,7 +218,16 @@
     opacity: 0.9;
 }
 
-/* --- ProductDetailScreen --- */
+/* --- ProductDetailScreen, ProfileScreen y SupportScreen --- */
+/* NUEVO: Contenedor con borde para recuperar el contraste en Modo Oscuro */
+.detail-card {
+    background-color: var(--white);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border-color);
+}
+
 .detail-title {
     margin-bottom: 20px;
     font-size: 2rem;
