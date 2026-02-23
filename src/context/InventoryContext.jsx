@@ -3,44 +3,56 @@ import { initialInventory } from '../data/initialInventory';
 
 export const InventoryContext = createContext();
 
-export const InventoryProvider = ({ children }) => {
-    // 1. Estado del Inventario
-    const [products, setProducts] = useState(() => {
-        const savedData = localStorage.getItem('inventario_pareja');
-        return savedData ? JSON.parse(savedData) : initialInventory;
+// ==========================================
+// CUSTOM HOOK: Aplicando DRY al máximo
+// ==========================================
+// Esta función encapsula toda la lógica de leer y guardar en localStorage.
+// ¡Ahora puedes usarla para cualquier cosa que quieras guardar en el navegador!
+function useLocalStorage(key, initialValue) {
+    const [storedValue, setStoredValue] = useState(() => {
+        try {
+            const item = window.localStorage.getItem(key);
+            return item ? JSON.parse(item) : initialValue;
+        } catch (error) {
+            console.warn(`Error leyendo localStorage: ${key}`, error);
+            return initialValue;
+        }
     });
 
-    // 2. Estado Global del Buscador
+    useEffect(() => {
+        try {
+            window.localStorage.setItem(key, JSON.stringify(storedValue));
+        } catch (error) {
+            console.warn(`Error guardando en localStorage: ${key}`, error);
+        }
+    }, [key, storedValue]);
+
+    return [storedValue, setStoredValue];
+}
+
+export const InventoryProvider = ({ children }) => {
+    // 1. Estados Globales Persistentes (DRY: 2 líneas en vez de 12)
+    const [products, setProducts] = useLocalStorage('inventario_pareja', initialInventory);
+    const [profile, setProfile] = useLocalStorage('straskapp_profile', {
+        name: 'Santiago Lago',
+        email: 'santiago.lago4@gmail.com',
+        github: 'https://github.com/Wander-96',
+        photo: 'https://github.com/Wander-96.png'
+    });
+
+    // 2. Estado Global Volátil (No necesita guardarse al recargar)
     const [searchTerm, setSearchTerm] = useState('');
 
-    // 3. NUEVO: Estado Global del Perfil
-    const [profile, setProfile] = useState(() => {
-        const savedProfile = localStorage.getItem('straskapp_profile');
-        return savedProfile ? JSON.parse(savedProfile) : {
-            name: 'Santiago Lago',
-            email: 'santiago.lago4@gmail.com',
-            github: 'https://github.com/Wander-96',
-            photo: 'https://github.com/Wander-96.png'
-        };
-    });
-
-    // Guardado automático en LocalStorage
-    useEffect(() => {
-        localStorage.setItem('inventario_pareja', JSON.stringify(products));
-    }, [products]);
-
-    useEffect(() => {
-        localStorage.setItem('straskapp_profile', JSON.stringify(profile));
-    }, [profile]);
-
-    // Funciones del Inventario
+    // 3. Funciones del Inventario (KISS: Inmutabilidad pura)
     const addProduct = (newProduct) => setProducts((prev) => [...prev, { ...newProduct, id: Date.now() }]);
+
     const updateProduct = (id, updatedProduct) => {
         setProducts((prev) => prev.map((p) => (String(p.id) === String(id) ? { ...updatedProduct, id: p.id } : p)));
     };
+
     const deleteProduct = (id) => setProducts((prev) => prev.filter((p) => String(p.id) !== String(id)));
 
-    // Cálculos
+    // 4. Cálculos Derivados
     const totalWeight = products.reduce((acc, p) => acc + (Number(p.weight) * Number(p.quantity)), 0);
     const totalValue = products.reduce((acc, p) => acc + (Number(p.price) * Number(p.quantity)), 0);
     const totalQuantity = products.reduce((acc, p) => acc + Number(p.quantity), 0);
@@ -50,8 +62,7 @@ export const InventoryProvider = ({ children }) => {
             products, addProduct, updateProduct, deleteProduct,
             totalWeight, totalValue, totalQuantity,
             searchTerm, setSearchTerm,
-            profile, setProfile, // <-- Exponemos tu perfil a toda la app
-            brandColor: '#54628A'
+            profile, setProfile,
         }}>
             {children}
         </InventoryContext.Provider>

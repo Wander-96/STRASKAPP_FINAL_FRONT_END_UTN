@@ -1,0 +1,375 @@
+/* =========================================
+   SCREENS MASTER CSS
+   Centraliza los estilos de todas las vistas
+   ========================================= */
+
+/* --- Contenedores Generales --- */
+.screen-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.centered-container {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.centered-container.narrow {
+    max-width: 600px;
+}
+
+/* --- Tipografía y Títulos --- */
+.screen-title {
+    color: var(--brand-color);
+    margin-bottom: 25px;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px;
+}
+
+.back-link-container {
+    align-self: flex-start;
+    margin-bottom: 20px;
+}
+
+.back-link {
+    text-decoration: none;
+    color: var(--brand-color);
+    font-weight: bold;
+}
+
+.back-link.block {
+    display: inline-block;
+    margin-bottom: 20px;
+}
+
+/* --- Formularios (Add / Edit / Profile) --- */
+.file-input {
+    border: 1px dashed var(--border-color);
+    padding: 10px;
+    cursor: pointer;
+    max-width: 250px;
+    width: 100%;
+}
+
+.image-preview-container {
+    margin-bottom: 20px;
+    text-align: center;
+    background-color: var(--bg-light);
+    padding: 10px;
+    border-radius: 8px;
+}
+
+.image-preview {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: 2px solid var(--border-color);
+}
+
+.mt-10 {
+    margin-top: 10px;
+}
+
+.inventory-form.flat {
+    box-shadow: none;
+    padding: 0;
+    background-color: transparent;
+}
+
+.readonly-field {
+    padding: 12px;
+    background-color: var(--bg-light);
+    border-radius: 6px;
+    color: var(--text-dark);
+    margin: 0;
+}
+
+/* --- HomeScreen --- */
+.action-bar-right {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.submit-btn.auto-width {
+    width: auto;
+    display: inline-block;
+    text-decoration: none;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 40px;
+    color: var(--text-dark);
+}
+
+/* --- InventoriesScreen (El Hub) --- */
+.inventories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.hub-card {
+    padding: 40px 20px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 250px;
+}
+
+.hub-card.disabled {
+    border: 2px dashed var(--border-color);
+    background-color: transparent;
+    cursor: not-allowed;
+    opacity: 0.6;
+    box-shadow: none;
+}
+
+.hub-card-icon {
+    font-size: 4rem;
+    margin-bottom: 15px;
+}
+
+.hub-card-icon.disabled {
+    color: var(--text-dark);
+    font-size: 3rem;
+}
+
+.hub-card-title {
+    color: var(--brand-color);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.hub-card-title.disabled {
+    color: var(--text-dark);
+    font-size: 1.2rem;
+}
+
+.hub-card-text {
+    color: var(--text-dark);
+    margin-bottom: 15px;
+}
+
+.hub-card-badge {
+    display: inline-block;
+    background-color: var(--bg-light);
+    padding: 8px 15px;
+    border-radius: 20px;
+    color: var(--success-color);
+    font-weight: bold;
+}
+
+/* --- LoginScreen --- */
+.login-container {
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.login-card {
+    background-color: var(--white);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: var(--card-shadow);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.login-title {
+    margin-bottom: 20px;
+    color: var(--text-dark);
+}
+
+.login-input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1rem;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+}
+
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--success-color);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: opacity 0.3s;
+}
+
+.login-btn:hover {
+    opacity: 0.9;
+}
+
+/* --- ProductDetailScreen --- */
+.detail-title {
+    margin-bottom: 20px;
+    font-size: 2rem;
+}
+
+.title-in-stock {
+    color: var(--success-color);
+}
+
+.title-out-of-stock {
+    color: var(--brand-color);
+}
+
+.detail-layout {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.detail-column {
+    flex: 1 1 300px;
+}
+
+.detail-column.flex-col {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.detail-image {
+    width: 100%;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.detail-text {
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+.detail-price {
+    margin-bottom: 10px;
+    font-size: 1.3rem;
+}
+
+.detail-description {
+    margin: 20px 0;
+    color: var(--text-dark);
+    line-height: 1.6;
+}
+
+.detail-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.flex-1 {
+    flex: 1;
+    text-align: center;
+}
+
+.danger-btn {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    padding: 14px;
+    flex: 1;
+    transition: opacity 0.3s;
+}
+
+.danger-btn:hover {
+    opacity: 0.9;
+}
+
+/* --- ProfileScreen --- */
+.avatar-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.profile-avatar {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--brand-color);
+    margin-bottom: 15px;
+}
+
+.profile-link {
+    color: var(--brand-color);
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.submit-btn.success-btn {
+    background-color: var(--success-color);
+}
+
+/* --- SupportScreen --- */
+.support-card {
+    text-align: center;
+    padding: 50px 30px;
+}
+
+.support-icon {
+    font-size: 4rem;
+    margin-bottom: 20px;
+}
+
+.support-title {
+    color: var(--brand-color);
+    margin-bottom: 15px;
+}
+
+.support-text {
+    color: var(--text-dark);
+    margin-bottom: 40px;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.support-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.support-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.whatsapp-btn {
+    background-color: #25D366;
+    color: white;
+    border-radius: 6px;
+    padding: 14px;
+    font-weight: bold;
+    transition: opacity 0.3s;
+}
+
+.whatsapp-btn:hover {
+    opacity: 0.9;
+}

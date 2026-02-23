@@ -1,8 +1,13 @@
 import React from 'react';
 import { Link } from 'react-router';
+// Importamos la hoja de estilos dedicada (Opción B)
+import '../styles/ProductCard.css';
 
 export default function ProductCard({ product }) {
     const subtotal = Number(product.price) * Number(product.quantity);
+
+    // Lógica para determinar la clase del título según el stock
+    const titleClass = product.quantity > 0 ? 'in-stock' : 'out-of-stock';
 
     return (
         <Link to={`/product/${product.id}`} className="product-card-link">
@@ -16,8 +21,8 @@ export default function ProductCard({ product }) {
                 </div>
 
                 <div className="card-content">
-                    {/* APLICAMOS EL COLOR CONDICIONAL AQUÍ */}
-                    <h3 className="card-title" style={{ color: product.quantity > 0 ? '#00a884' : '#54628A' }}>
+                    {/* APLICAMOS LA CLASE CONDICIONAL AQUÍ */}
+                    <h3 className={`card-title ${titleClass}`}>
                         {product.name}
                     </h3>
 
@@ -29,9 +34,10 @@ export default function ProductCard({ product }) {
 
                     <div className="card-footer">
                         <div>
-                            <span style={{ fontSize: '0.8rem', color: '#888' }}>Subtotal:</span>
+                            {/* Clases limpias en lugar de style={{...}} */}
+                            <span className="subtotal-label">Subtotal:</span>
                             <br />
-                            <span className="product-price" style={{ fontSize: '1.3rem' }}>
+                            <span className="product-price subtotal-value">
                                 ${subtotal}
                             </span>
                         </div>

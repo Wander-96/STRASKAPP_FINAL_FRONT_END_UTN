@@ -20,14 +20,11 @@ const IconBell = () => <svg width="22" height="22" viewBox="0 0 24 24" fill="non
 const IconSearch = () => <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>;
 
 function AppContent() {
-  // Lógica Senior: Traemos 'profile' del contexto
   const { searchTerm, setSearchTerm, profile } = useContext(InventoryContext);
 
   const [isDarkMode, setIsDarkMode] = useState(() => localStorage.getItem('theme') === 'dark');
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
-
-  // NUEVO: Estado para mostrar las notificaciones
   const [showNotifications, setShowNotifications] = useState(false);
 
   useEffect(() => {
@@ -48,7 +45,7 @@ function AppContent() {
             <IconMenu />
           </button>
 
-          <Link to="/inventories" className="brand-container" style={{ textDecoration: 'none' }}>
+          <Link to="/inventories" className="brand-container">
             <img
               src={isDarkMode ? "/logo-straska-negro.png" : "/logo-straska-blanco.png"}
               alt="Straskapp Logo"
@@ -60,51 +57,27 @@ function AppContent() {
 
         <div className="nav-right">
           <button className="theme-toggle" onClick={() => setIsDarkMode(!isDarkMode)} aria-label="Alternar tema">
-            <span style={{ fontSize: '1rem', marginRight: '6px' }}>{isDarkMode ? '🌙' : '☀️'}</span>
+            <span className="theme-icon">{isDarkMode ? '🌙' : '☀️'}</span>
             <div className={`toggle-track ${isDarkMode ? 'dark' : ''}`}>
               <div className={`toggle-thumb ${isDarkMode ? 'active' : ''}`}></div>
             </div>
           </button>
 
           <div className="nav-icons">
-            {/* LÓGICA SENIOR: Mostramos la foto del usuario en vez de un icono genérico */}
-            <Link to="/profile" className="profile-circle" style={{ textDecoration: 'none', padding: 0, border: 'none' }}>
-              <img
-                src={profile.photo}
-                alt="Mi Perfil"
-                style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: '50%' }}
-              />
+            <Link to="/profile" className="profile-circle clean-link">
+              <img src={profile.photo} alt="Mi Perfil" className="nav-profile-img" />
             </Link>
 
-            {/* MENÚ DE NOTIFICACIONES */}
-            <div style={{ position: 'relative' }}>
+            <div className="notification-wrapper">
               <button className="icon-btn notification-btn" onClick={() => setShowNotifications(!showNotifications)}>
                 <IconBell />
-                {/* Dejé el puntito rojo para invitar al usuario a hacer clic */}
                 <span className="notification-dot"></span>
               </button>
 
-              {/* Caja Desplegable (Dropdown) */}
               {showNotifications && (
-                <div style={{
-                  position: 'absolute',
-                  top: '40px',
-                  right: '0',
-                  backgroundColor: 'var(--white)',
-                  border: '1px solid var(--border-color)',
-                  borderRadius: '8px',
-                  boxShadow: 'var(--card-shadow)',
-                  width: '260px',
-                  padding: '15px',
-                  zIndex: 1000,
-                  color: 'var(--text-dark)'
-                }}>
-                  <h4 style={{ marginBottom: '10px', borderBottom: '1px solid var(--border-color)', paddingBottom: '8px', color: 'var(--brand-color)' }}>
-                    Notificaciones
-                  </h4>
-                  <p style={{ fontSize: '0.9rem', color: '#888', textAlign: 'center', padding: '15px 0' }}>
-                    No tienes nuevas notificaciones.
-                  </p>
+                <div className="dropdown-menu">
+                  <h4 className="dropdown-header">Notificaciones</h4>
+                  <p className="dropdown-text">No tienes nuevas notificaciones.</p>
                 </div>
               )}
             </div>
@@ -125,11 +98,10 @@ function AppContent() {
         </div>
       </nav>
 
-      {/* Menú lateral (Sin cambios) */}
       <div className={`sidebar-overlay ${isSidebarOpen ? 'open' : ''}`} onClick={() => setIsSidebarOpen(false)}>
         <aside className="sidebar" onClick={(e) => e.stopPropagation()}>
           <div className="sidebar-header">
-            <h3 style={{ color: 'var(--brand-color)', fontFamily: "'Cinzel', serif" }}>STRASKAPP</h3>
+            <h3 className="sidebar-title">STRASKAPP</h3>
             <button className="icon-btn" onClick={() => setIsSidebarOpen(false)}>✕</button>
           </div>
           <ul className="sidebar-links">
@@ -150,7 +122,7 @@ function AppContent() {
           <Route path="/add" element={<AddProductScreen />} />
           <Route path="/product/:id" element={<ProductDetailScreen />} />
           <Route path="/edit/:id" element={<EditProductScreen />} />
-          <Route path="*" element={<div style={{ textAlign: 'center', width: '100%' }}><h2>404 - No encontrado</h2></div>} />
+          <Route path="*" element={<div className="not-found"><h2>404 - No encontrado</h2></div>} />
         </Routes>
       </main>
     </div>

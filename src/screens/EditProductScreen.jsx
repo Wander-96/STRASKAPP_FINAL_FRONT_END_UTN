@@ -1,27 +1,21 @@
 import React, { useState, useContext, useEffect } from 'react';
 import { useParams, useNavigate, Link } from 'react-router';
 import { InventoryContext } from '../context/InventoryContext';
+import '../styles/screens.css';
 
 export default function EditProductScreen() {
     const { id } = useParams();
     const navigate = useNavigate();
     const { products, updateProduct } = useContext(InventoryContext);
 
-    const [formData, setFormData] = useState({
-        name: '', weight: '', price: '', quantity: '', description: '', image: ''
-    });
+    const [formData, setFormData] = useState({ name: '', weight: '', price: '', quantity: '', description: '', image: '' });
 
     useEffect(() => {
         const productToEdit = products.find(p => String(p.id) === String(id));
-        if (productToEdit) {
-            setFormData(productToEdit);
-        }
+        if (productToEdit) setFormData(productToEdit);
     }, [id, products]);
 
-    const handleChange = (e) => {
-        const { name, value } = e.target;
-        setFormData({ ...formData, [name]: value });
-    };
+    const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
     const handleImageChange = (e) => {
         const file = e.target.files[0];
@@ -32,59 +26,48 @@ export default function EditProductScreen() {
 
     const handleSubmit = (e) => {
         e.preventDefault();
-
         if (Number(formData.price) < 0 || Number(formData.weight) < 0 || Number(formData.quantity) < 0) {
             alert("Error: Los valores numéricos no pueden ser negativos.");
             return;
         }
-
         updateProduct(id, formData);
         navigate(`/product/${id}`);
     };
 
     return (
-        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%' }}>
-            <div style={{ alignSelf: 'flex-start', marginBottom: '20px' }}>
-                <Link to={`/product/${id}`} style={{ textDecoration: 'none', color: 'var(--brand-color)', fontWeight: 'bold' }}>
-                    ← Cancelar y Volver al Detalle
-                </Link>
+        <div className="screen-container">
+            <div className="back-link-container">
+                <Link to={`/product/${id}`} className="back-link">← Cancelar y Volver al Detalle</Link>
             </div>
 
             <div className="inventory-form">
-                <h2 style={{ color: 'var(--brand-color)', marginBottom: '25px', borderBottom: '2px solid var(--border-color)', paddingBottom: '10px' }}>
-                    Editar Artículo
-                </h2>
+                <h2 className="screen-title">Editar Artículo</h2>
 
                 <form onSubmit={handleSubmit}>
-
                     <div className="form-group">
                         <label htmlFor="name">Nombre del Producto</label>
                         <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} required />
                     </div>
-
                     <div className="form-group">
                         <label>Peso (kg)</label>
                         <input type="number" name="weight" min="0" step="0.01" value={formData.weight} onChange={handleChange} required />
                     </div>
-
                     <div className="form-group">
                         <label>Cantidad en stock</label>
                         <input type="number" name="quantity" min="0" step="1" value={formData.quantity} onChange={handleChange} required />
                     </div>
-
                     <div className="form-group">
                         <label>Precio unitario ($)</label>
                         <input type="number" name="price" min="0" step="0.01" value={formData.price} onChange={handleChange} required />
                     </div>
-
                     <div className="form-group">
                         <label>Cambiar Foto</label>
-                        <input type="file" accept="image/*" onChange={handleImageChange} style={{ border: '1px dashed var(--border-color)', padding: '10px', cursor: 'pointer' }} />
+                        <input type="file" accept="image/*" onChange={handleImageChange} className="file-input" />
                     </div>
 
                     {formData.image && (
-                        <div style={{ marginBottom: '20px', textAlign: 'center', backgroundColor: 'var(--bg-light)', padding: '10px', borderRadius: '8px' }}>
-                            <img src={formData.image} alt="Preview" style={{ width: '120px', height: '120px', objectFit: 'cover', borderRadius: '8px', border: '2px solid var(--border-color)' }} />
+                        <div className="image-preview-container">
+                            <img src={formData.image} alt="Preview" className="image-preview" />
                         </div>
                     )}
 
@@ -93,7 +76,7 @@ export default function EditProductScreen() {
                         <textarea name="description" value={formData.description} onChange={handleChange} rows="4"></textarea>
                     </div>
 
-                    <button type="submit" className="submit-btn" style={{ marginTop: '10px' }}>Guardar Cambios</button>
+                    <button type="submit" className="submit-btn mt-10">Guardar Cambios</button>
                 </form>
             </div>
         </div>

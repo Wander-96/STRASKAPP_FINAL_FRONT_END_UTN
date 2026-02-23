@@ -1,14 +1,12 @@
 import React, { useState, useContext } from 'react';
 import { InventoryContext } from '../context/InventoryContext';
+import '../styles/screens.css';
 
 export default function ProfileScreen() {
-    // Obtenemos el perfil del contexto global
     const { profile, setProfile } = useContext(InventoryContext);
     const [isEditing, setIsEditing] = useState(false);
 
-    const handleChange = (e) => {
-        setProfile({ ...profile, [e.target.name]: e.target.value });
-    };
+    const handleChange = (e) => setProfile({ ...profile, [e.target.name]: e.target.value });
 
     const handlePhotoChange = (e) => {
         const file = e.target.files[0];
@@ -19,35 +17,27 @@ export default function ProfileScreen() {
         }
     };
 
-    const toggleEdit = () => {
-        setIsEditing(!isEditing);
-    };
+    const toggleEdit = () => setIsEditing(!isEditing);
 
     return (
-        <div style={{ width: '100%', maxWidth: '600px', margin: '0 auto' }}>
+        <div className="centered-container narrow">
             <div className="detail-card">
-                <h2 style={{ color: 'var(--brand-color)', marginBottom: '25px', borderBottom: '2px solid var(--border-color)', paddingBottom: '10px' }}>
-                    Mi Perfil
-                </h2>
+                <h2 className="screen-title">Mi Perfil</h2>
 
-                <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginBottom: '30px' }}>
-                    <img
-                        src={profile.photo}
-                        alt={`Perfil de ${profile.name}`}
-                        style={{ width: '130px', height: '130px', borderRadius: '50%', objectFit: 'cover', border: '3px solid var(--brand-color)', marginBottom: '15px' }}
-                    />
+                <div className="avatar-container">
+                    <img src={profile.photo} alt={`Perfil de ${profile.name}`} className="profile-avatar" />
                     {isEditing && (
-                        <input type="file" accept="image/*" onChange={handlePhotoChange} style={{ border: '1px dashed var(--border-color)', padding: '10px', cursor: 'pointer', maxWidth: '250px' }} />
+                        <input type="file" accept="image/*" onChange={handlePhotoChange} className="file-input" />
                     )}
                 </div>
 
-                <div className="inventory-form" style={{ boxShadow: 'none', padding: 0, backgroundColor: 'transparent' }}>
+                <div className="inventory-form flat">
                     <div className="form-group">
                         <label>Nombre Completo</label>
                         {isEditing ? (
                             <input type="text" name="name" value={profile.name} onChange={handleChange} />
                         ) : (
-                            <p style={{ padding: '12px', backgroundColor: 'var(--bg-light)', borderRadius: '6px', color: 'var(--text-dark)' }}>{profile.name}</p>
+                            <p className="readonly-field">{profile.name}</p>
                         )}
                     </div>
 
@@ -56,7 +46,7 @@ export default function ProfileScreen() {
                         {isEditing ? (
                             <input type="email" name="email" value={profile.email} onChange={handleChange} />
                         ) : (
-                            <p style={{ padding: '12px', backgroundColor: 'var(--bg-light)', borderRadius: '6px', color: 'var(--text-dark)' }}>{profile.email}</p>
+                            <p className="readonly-field">{profile.email}</p>
                         )}
                     </div>
 
@@ -65,15 +55,18 @@ export default function ProfileScreen() {
                         {isEditing ? (
                             <input type="text" name="github" value={profile.github} onChange={handleChange} />
                         ) : (
-                            <p style={{ padding: '12px', backgroundColor: 'var(--bg-light)', borderRadius: '6px', color: 'var(--text-dark)' }}>
-                                <a href={profile.github} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--brand-color)', textDecoration: 'none', fontWeight: 'bold' }}>
+                            <p className="readonly-field">
+                                <a href={profile.github} target="_blank" rel="noopener noreferrer" className="profile-link">
                                     {profile.github}
                                 </a>
                             </p>
                         )}
                     </div>
 
-                    <button onClick={toggleEdit} className="submit-btn" style={{ marginTop: '10px', backgroundColor: isEditing ? 'var(--success-color)' : 'var(--brand-color)' }}>
+                    <button
+                        onClick={toggleEdit}
+                        className={`submit-btn mt-10 ${isEditing ? 'success-btn' : ''}`}
+                    >
                         {isEditing ? '💾 Guardar Cambios' : '✏️ Editar Perfil'}
                     </button>
                 </div>

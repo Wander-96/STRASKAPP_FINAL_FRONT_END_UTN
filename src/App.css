@@ -10,19 +10,15 @@
     --border-color: #e0e0e0;
     --navbar-height: 70px;
     --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-    /* Sombra suave para modo claro */
 }
 
-/* MODO OSCURO */
 body.dark-mode {
     --bg-light: #121212;
     --white: #1e2025;
-    /* Gris muy oscuro con sutil tinte azul/marca */
     --text-dark: #b6b6b6;
     --border-color: #2a2d35;
     --brand-color: #949baf;
     --card-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
-    /* Sombra fuerte para efecto flotante en modo oscuro */
 }
 
 * {
@@ -39,19 +35,20 @@ body {
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Transiciones globales para el tema */
+/* Transiciones globales */
 .navbar,
 .sidebar,
 .product-card,
 .stats-panel,
 .inventory-form,
 .nav-search-input,
-.detail-card {
+.detail-card,
+.dropdown-menu {
     transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
 }
 
 /* =========================================
-   NAVBAR (ESTILO WEB APP)
+   NAVBAR Y NOTIFICACIONES
    ========================================= */
 .navbar {
     width: 100%;
@@ -81,6 +78,7 @@ body {
     align-items: center;
     gap: 10px;
     margin-left: 10px;
+    text-decoration: none;
 }
 
 .nav-logo {
@@ -116,6 +114,12 @@ body {
     background-color: rgba(128, 128, 128, 0.1);
 }
 
+.clean-link {
+    text-decoration: none;
+    padding: 0;
+    border: none;
+}
+
 .profile-circle {
     width: 36px;
     height: 36px;
@@ -126,6 +130,17 @@ body {
     justify-content: center;
     color: var(--text-dark);
     overflow: hidden;
+}
+
+.nav-profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.notification-wrapper {
+    position: relative;
 }
 
 .notification-btn {
@@ -141,6 +156,34 @@ body {
     background-color: #ff4d4f;
     border-radius: 50%;
     border: 2px solid var(--white);
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 40px;
+    right: 0;
+    background-color: var(--white);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    box-shadow: var(--card-shadow);
+    width: 260px;
+    padding: 15px;
+    z-index: 1000;
+    color: var(--text-dark);
+}
+
+.dropdown-header {
+    margin-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 8px;
+    color: var(--brand-color);
+}
+
+.dropdown-text {
+    font-size: 0.9rem;
+    color: #888;
+    text-align: center;
+    padding: 15px 0;
 }
 
 .search-container {
@@ -181,6 +224,11 @@ body {
     align-items: center;
     margin-right: 15px;
     color: var(--text-dark);
+}
+
+.theme-icon {
+    font-size: 1rem;
+    margin-right: 6px;
 }
 
 .toggle-track {
@@ -256,6 +304,11 @@ body {
     padding-bottom: 15px;
 }
 
+.sidebar-title {
+    color: var(--brand-color);
+    font-family: 'Cinzel', serif;
+}
+
 .sidebar-links {
     list-style: none;
 }
@@ -277,7 +330,7 @@ body {
 }
 
 /* =========================================
-   LAYOUT PRINCIPAL (CONTENIDO)
+   LAYOUT PRINCIPAL
    ========================================= */
 .app-container {
     padding: 30px 20px;
@@ -291,6 +344,13 @@ body {
 
 .home-screen {
     width: 100%;
+}
+
+.not-found {
+    text-align: center;
+    width: 100%;
+    padding-top: 50px;
+    color: var(--text-dark);
 }
 
 .stats-panel {
@@ -307,17 +367,7 @@ body {
 }
 
 /* =========================================
-   DETALLE DEL PRODUCTO (NUEVO)
-   ========================================= */
-.detail-card {
-    background-color: var(--white);
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: var(--card-shadow);
-}
-
-/* =========================================
-   GRILLA Y TARJETAS
+   GRILLA Y TARJETAS (¡RESTAURO ESTO QUE HABÍA BORRADO!)
    ========================================= */
 .product-list {
     display: grid;
@@ -340,8 +390,7 @@ body {
     overflow: hidden;
     box-shadow: var(--card-shadow);
     transition: all 0.3s ease;
-    /* CAMBIO SENIOR: Eliminamos el aspect-ratio y usamos height 100% */
-    height: 100%; 
+    height: 100%;
     display: flex;
     flex-direction: column;
 }
@@ -354,8 +403,7 @@ body {
 
 .card-image-container {
     width: 100%;
-    /* CAMBIO SENIOR: Altura fija para que la foto no se aplaste */
-    height: 180px; 
+    height: 180px;
     background-color: #eee;
     flex-shrink: 0;
 }
@@ -408,8 +456,25 @@ body {
 }
 
 /* =========================================
-   FORMULARIO
+   BOTONES Y FORMULARIOS GLOBALES
    ========================================= */
+.submit-btn {
+    background-color: var(--brand-color);
+    color: white;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    width: 100%;
+    transition: opacity 0.3s;
+}
+
+.submit-btn:hover {
+    opacity: 0.9;
+}
+
 .inventory-form {
     background-color: var(--white);
     padding: 30px;
@@ -440,23 +505,6 @@ body {
     color: var(--text-dark);
 }
 
-.submit-btn {
-    background-color: var(--brand-color);
-    color: white;
-    padding: 14px 28px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 1rem;
-    font-weight: bold;
-    width: 100%;
-    transition: opacity 0.3s;
-}
-
-.submit-btn:hover {
-    opacity: 0.9;
-}
-
 /* =========================================
    RESPONSIVE (MÓVILES)
    ========================================= */
@@ -473,9 +521,7 @@ body {
         grid-template-columns: 1fr;
     }
 
-    /* Como eliminamos aspect-ratio de la clase principal, no necesitamos sobreescribirlo aquí */
-    
     .card-image-container {
-        height: 200px; /* En móviles queda ligeramente más alta la foto */
+        height: 200px;
     }
 }

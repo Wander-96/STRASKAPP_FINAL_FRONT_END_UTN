@@ -1,6 +1,7 @@
 import React, { useContext } from 'react';
 import { useParams, Link, useNavigate } from 'react-router';
 import { InventoryContext } from '../context/InventoryContext';
+import '../styles/screens.css';
 
 export default function ProductDetailScreen() {
     const { id } = useParams();
@@ -11,9 +12,9 @@ export default function ProductDetailScreen() {
 
     if (!product) {
         return (
-            <div style={{ textAlign: 'center', marginTop: '50px' }}>
+            <div className="empty-state">
                 <h2>Producto no encontrado</h2>
-                <Link to="/inventory" className="submit-btn" style={{ textDecoration: 'none', display: 'inline-block', marginTop: '20px' }}>Volver al inicio</Link>
+                <Link to="/inventory" className="submit-btn auto-width mt-10">Volver al inicio</Link>
             </div>
         );
     }
@@ -26,59 +27,42 @@ export default function ProductDetailScreen() {
         }
     };
 
-    return (
-        <div style={{ width: '100%', maxWidth: '800px', margin: '0 auto' }}>
-            <Link to="/inventory" style={{ textDecoration: 'none', color: 'var(--brand-color)', fontWeight: 'bold', display: 'inline-block', marginBottom: '20px' }}>
-                ← Volver al Inventario
-            </Link>
+    const titleClass = product.quantity > 0 ? 'title-in-stock' : 'title-out-of-stock';
 
-            {/* AQUÍ ESTÁ EL CAMBIO: Usamos className="detail-card" en lugar de style={{ backgroundColor: '#fff' ... }} */}
+    return (
+        <div className="centered-container">
+            <Link to="/inventory" className="back-link block">← Volver al Inventario</Link>
+
             <div className="detail-card">
-                <h2 style={{ color: product.quantity > 0 ? 'var(--success-color)' : 'var(--brand-color)', marginBottom: '20px', fontSize: '2rem' }}>
+                <h2 className={`detail-title ${titleClass}`}>
                     {product.name}
                 </h2>
 
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '30px' }}>
-                    <div style={{ flex: '1 1 300px' }}>
+                <div className="detail-layout">
+                    <div className="detail-column">
                         <img
                             src={product.image || 'https://via.placeholder.com/400x300?text=Sin+Imagen'}
                             alt={product.name}
-                            style={{ width: '100%', borderRadius: '8px', objectFit: 'cover' }}
+                            className="detail-image"
                         />
                     </div>
 
-                    <div style={{ flex: '1 1 300px', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
+                    <div className="detail-column flex-col">
                         <div>
-                            <p style={{ marginBottom: '10px', fontSize: '1.1rem' }}><strong>Peso:</strong> {product.weight} kg</p>
-                            <p style={{ marginBottom: '10px', fontSize: '1.1rem' }}><strong>Cantidad en Stock:</strong> {product.quantity} unidades</p>
-                            <p className="product-price" style={{ marginBottom: '10px', fontSize: '1.3rem' }}><strong>Precio unitario:</strong> ${product.price}</p>
-                            <p style={{ margin: '20px 0', color: 'var(--text-dark)', lineHeight: '1.6' }}>
+                            <p className="detail-text"><strong>Peso:</strong> {product.weight} kg</p>
+                            <p className="detail-text"><strong>Cantidad en Stock:</strong> {product.quantity} unidades</p>
+                            <p className="detail-price"><strong>Precio unitario:</strong> ${product.price}</p>
+                            <p className="detail-description">
                                 <strong>Descripción:</strong><br />
                                 {product.description || 'No hay descripción disponible para este artículo.'}
                             </p>
                         </div>
 
-                        <div style={{ display: 'flex', gap: '15px', marginTop: '20px' }}>
-                            <Link
-                                to={`/edit/${product.id}`}
-                                className="submit-btn"
-                                style={{ textDecoration: 'none', textAlign: 'center', flex: 1 }}
-                            >
+                        <div className="detail-actions">
+                            <Link to={`/edit/${product.id}`} className="submit-btn flex-1">
                                 ✏️ Editar
                             </Link>
-                            <button
-                                onClick={handleDelete}
-                                style={{
-                                    backgroundColor: '#dc3545',
-                                    color: 'white',
-                                    border: 'none',
-                                    borderRadius: '6px',
-                                    cursor: 'pointer',
-                                    fontWeight: 'bold',
-                                    flex: 1,
-                                    padding: '14px'
-                                }}
-                            >
+                            <button onClick={handleDelete} className="danger-btn">
                                 🗑️ Eliminar
                             </button>
                         </div>
