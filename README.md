@@ -6,7 +6,7 @@
 
 Straskapp es una aplicación web Frontend (SPA) moderna e intuitiva diseñada para la gestión de inventarios. Permite a los usuarios llevar un control detallado de sus productos, calcular el valor total del stock y gestionar la información de manera eficiente y persistente.
 
-🔗 **[Ver Demo en Vivo](<AQUÍ_IRÁ_TU_ENLACE_DE_VERCEL_O_NETLIFY>)**
+🔗 **[Ver Demo en Vivo](<https://app-inventario-utn-final.vercel.app/>)**
 
 ## ✨ Características Principales
 
@@ -45,7 +45,7 @@ Si deseas correr este proyecto en tu entorno local, sigue estos pasos:
 Clona el repositorio:
 
 Bash
-git clone <URL_DE_TU_REPOSITORIO>
+git clone <https://github.com/Wander-96/APP_INVENTARIO_UTN_FINAL>
 Navega al directorio del proyecto:
 
 Bash
