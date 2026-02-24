@@ -13,7 +13,7 @@
 
 .centered-container {
     width: 100%;
-    max-width: 800px;
+    max-width: 1000px;
     margin: 0 auto;
 }
 
@@ -91,6 +91,7 @@
 /* --- HomeScreen --- */
 .action-bar-right {
     display: flex;
+    /* Por defecto (escritorio) se alinea a la derecha */
     justify-content: flex-end;
     margin-bottom: 20px;
 }
@@ -219,10 +220,9 @@
 }
 
 /* --- ProductDetailScreen, ProfileScreen y SupportScreen --- */
-/* NUEVO: Contenedor con borde para recuperar el contraste en Modo Oscuro */
 .detail-card {
     background-color: var(--white);
-    padding: 30px;
+    padding: clamp(15px, 5vw, 30px);
     border-radius: 12px;
     box-shadow: var(--card-shadow);
     border: 1px solid var(--border-color);
@@ -244,11 +244,11 @@
 .detail-layout {
     display: flex;
     flex-wrap: wrap;
-    gap: 30px;
+    gap: 20px;
 }
 
 .detail-column {
-    flex: 1 1 300px;
+    flex: 1 1 250px;
 }
 
 .detail-column.flex-col {
@@ -381,4 +381,15 @@
 
 .whatsapp-btn:hover {
     opacity: 0.9;
+}
+
+/* =========================================
+   RESPONSIVE SCREENS (NUEVO)
+   ========================================= */
+@media (max-width: 768px) {
+
+    /* En tablets y móviles, centramos el botón de acción principal */
+    .action-bar-right {
+        justify-content: center;
+    }
 }

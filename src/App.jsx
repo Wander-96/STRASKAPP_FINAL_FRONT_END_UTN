@@ -23,11 +23,9 @@ const IconSearch = () => <svg width="22" height="22" viewBox="0 0 24 24" fill="n
 const IconSun = () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '8px' }}><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>;
 const IconMoon = () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '8px' }}><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>;
 
-// NUEVOS ICONOS PARA EL MENÚ LATERAL
 const IconBox = () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '10px' }}><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>;
 const IconUserSidebar = () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '10px' }}><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>;
 const IconHeadphones = () => <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '10px' }}><path d="M3 18v-6a9 9 0 0 1 18 0v6"></path><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>;
-
 
 function AppContent() {
   const { searchTerm, setSearchTerm, profile } = useContext(InventoryContext);
@@ -66,20 +64,20 @@ function AppContent() {
         </div>
 
         <div className="nav-right">
-          <button className="theme-toggle" onClick={() => setIsDarkMode(!isDarkMode)} aria-label="Alternar tema">
+          <button className="theme-toggle desktop-only" onClick={() => setIsDarkMode(!isDarkMode)} aria-label="Alternar tema">
             {isDarkMode ? <IconMoon /> : <IconSun />}
-
             <div className={`toggle-track ${isDarkMode ? 'dark' : ''}`}>
               <div className={`toggle-thumb ${isDarkMode ? 'active' : ''}`}></div>
             </div>
           </button>
 
           <div className="nav-icons">
-            <Link to="/profile" className="profile-circle clean-link">
+            <Link to="/profile" className="profile-circle clean-link desktop-only">
               <img src={profile.photo} alt="Mi Perfil" className="nav-profile-img" />
             </Link>
 
-            <div className="notification-wrapper">
+            {/* AÑADIDO: .desktop-only para ocultar la campana en móviles */}
+            <div className="notification-wrapper desktop-only">
               <button className="icon-btn notification-btn" onClick={() => setShowNotifications(!showNotifications)}>
                 <IconBell />
                 <span className="notification-dot"></span>
@@ -115,6 +113,37 @@ function AppContent() {
             <h3 className="sidebar-title">STRASKAPP</h3>
             <button className="icon-btn" onClick={() => setIsSidebarOpen(false)}>✕</button>
           </div>
+
+          <div className="sidebar-mobile-extras mobile-only">
+            <Link to="/profile" className="sidebar-profile-link" onClick={() => setIsSidebarOpen(false)}>
+              <img src={profile.photo} alt="Mi Perfil" className="sidebar-avatar" />
+              <span>Mi Perfil</span>
+            </Link>
+
+            {/* AÑADIDO: Campana de Notificaciones en el Sidebar */}
+            <div onClick={() => setShowNotifications(!showNotifications)} className="sidebar-profile-link" style={{ cursor: 'pointer' }}>
+              <div style={{ position: 'relative', display: 'flex' }}>
+                <IconBell />
+                <span className="notification-dot" style={{ right: '6px', top: '-2px' }}></span>
+              </div>
+              <span>Notificaciones</span>
+            </div>
+            {showNotifications && (
+              <div style={{ paddingLeft: '44px', fontSize: '0.85rem', color: 'var(--text-dark)', marginTop: '-10px' }}>
+                No tienes nuevas notificaciones.
+              </div>
+            )}
+
+            <button className="theme-toggle sidebar-theme" onClick={() => setIsDarkMode(!isDarkMode)}>
+              {isDarkMode ? <IconMoon /> : <IconSun />}
+              <span style={{ marginLeft: '4px', fontSize: '1rem', fontWeight: '500' }}>Modo {isDarkMode ? 'Oscuro' : 'Claro'}</span>
+              <div className={`toggle-track ${isDarkMode ? 'dark' : ''}`} style={{ marginLeft: 'auto' }}>
+                <div className={`toggle-thumb ${isDarkMode ? 'active' : ''}`}></div>
+              </div>
+            </button>
+            <hr className="sidebar-divider" />
+          </div>
+
           <ul className="sidebar-links">
             <li>
               <Link to="/inventories" onClick={() => setIsSidebarOpen(false)} style={{ display: 'flex', alignItems: 'center' }}>

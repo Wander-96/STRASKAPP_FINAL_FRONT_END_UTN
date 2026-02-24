@@ -79,6 +79,9 @@ body {
     gap: 10px;
     margin-left: 10px;
     text-decoration: none;
+    /* NUEVO: Protege el logo manteniéndolo siempre encima del buscador flotante */
+    position: relative;
+    z-index: 1001;
 }
 
 .nav-logo {
@@ -333,12 +336,12 @@ body {
    LAYOUT PRINCIPAL
    ========================================= */
 .app-container {
-    padding: 30px 20px;
+    padding: 30px 15px;
     display: flex;
     flex-direction: column;
     align-items: center;
     width: 100%;
-    max-width: 1200px;
+    max-width: 2000px;
     margin: 0 auto;
 }
 
@@ -367,7 +370,7 @@ body {
 }
 
 /* =========================================
-   GRILLA Y TARJETAS (¡RESTAURO ESTO QUE HABÍA BORRADO!)
+   GRILLA Y TARJETAS
    ========================================= */
 .product-list {
     display: grid;
@@ -505,12 +508,65 @@ body {
     color: var(--text-dark);
 }
 
+
 /* =========================================
-   RESPONSIVE (MÓVILES)
+   UTILERÍAS RESPONSIVE (NUEVO)
+   ========================================= */
+.mobile-only {
+    display: none;
+}
+
+/* Estilos para el Perfil/Tema dentro del Sidebar */
+.sidebar-mobile-extras {
+    flex-direction: column;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.sidebar-profile-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: bold;
+}
+
+.sidebar-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--border-color);
+}
+
+.sidebar-theme {
+    margin: 0;
+    width: 100%;
+    justify-content: flex-start;
+    padding: 5px 0;
+}
+
+.sidebar-divider {
+    border: none;
+    border-top: 1px solid var(--border-color);
+    margin-top: 5px;
+}
+
+
+/* =========================================
+   RESPONSIVE (MÓVILES Y TABLETS)
    ========================================= */
 @media (max-width: 768px) {
-    .nav-search-input.active {
-        width: 150px;
+
+    /* Prevención del scroll horizontal fantasma */
+    body {
+        overflow-x: hidden;
+        width: 100%;
+    }
+
+    .navbar {
+        padding: 0 10px;
     }
 
     .brand-name {
@@ -523,5 +579,53 @@ body {
 
     .card-image-container {
         height: 200px;
+    }
+
+    /* Ocultamos el perfil/tema/campana desde los 768px */
+    .desktop-only {
+        display: none !important;
+    }
+
+    .mobile-only {
+        display: flex;
+    }
+
+    /* MAGIA DEL BUSCADOR FLOTANTE PARA MÓVILES */
+    .search-container {
+        position: static;
+    }
+
+    .nav-search-input.active {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        right: 50px;
+        /* CAMBIO CLAVE: Aumentamos a 120px para no tapar el logo de la marca */
+        left: 120px;
+        width: auto;
+        background-color: var(--bg-light);
+        padding: 10px 15px;
+        border: 1px solid var(--border-color);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+        z-index: 1000;
+        border-radius: 8px;
+    }
+}
+
+/* Breakpoint extra para celulares pequeños (320px - 480px) */
+@media (max-width: 480px) {
+    .app-container {
+        padding: 15px 10px;
+    }
+
+    .stats-panel {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 15px;
+    }
+
+    .nav-search-input.active {
+        font-size: 0.85rem;
     }
 }
