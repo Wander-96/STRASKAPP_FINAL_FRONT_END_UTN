@@ -1,9 +1,11 @@
-/* =========================================
-   SCREENS MASTER CSS
-   Centraliza los estilos de todas las vistas
-   ========================================= */
+/* ==========================================================================
+   SCREENS MASTER STYLESHEET
+   Centralized styles for all views/screens
+   ========================================================================== */
 
-/* --- Contenedores Generales --- */
+/* ==========================================================================
+   LAYOUT CONTAINERS
+   ========================================================================== */
 .screen-container {
     display: flex;
     flex-direction: column;
@@ -21,7 +23,9 @@
     max-width: 600px;
 }
 
-/* --- Tipografía y Títulos --- */
+/* ==========================================================================
+   TYPOGRAPHY & HEADINGS
+   ========================================================================== */
 .screen-title {
     color: var(--brand-color);
     margin-bottom: 25px;
@@ -45,7 +49,9 @@
     margin-bottom: 20px;
 }
 
-/* --- Formularios (Add / Edit / Profile) --- */
+/* ==========================================================================
+   FORMS & INPUTS (Add / Edit / Profile)
+   ========================================================================== */
 .file-input {
     border: 1px dashed var(--border-color);
     padding: 10px;
@@ -70,10 +76,6 @@
     border: 2px solid var(--border-color);
 }
 
-.mt-10 {
-    margin-top: 10px;
-}
-
 .inventory-form.flat {
     box-shadow: none;
     padding: 0;
@@ -88,12 +90,11 @@
     margin: 0;
 }
 
-/* --- HomeScreen --- */
-.action-bar-right {
-    display: flex;
-    /* Por defecto (escritorio) se alinea a la derecha */
-    justify-content: flex-end;
-    margin-bottom: 20px;
+/* ==========================================================================
+   SHARED SCREEN UTILITIES
+   ========================================================================== */
+.mt-10 {
+    margin-top: 10px;
 }
 
 .submit-btn.auto-width {
@@ -109,7 +110,43 @@
     color: var(--text-dark);
 }
 
-/* --- InventoriesScreen (El Hub) --- */
+.flex-1 {
+    flex: 1;
+    text-align: center;
+}
+
+.danger-btn {
+    background-color: #dc3545;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    padding: 14px;
+    flex: 1;
+    transition: opacity 0.3s;
+}
+
+.danger-btn:hover {
+    opacity: 0.9;
+}
+
+.submit-btn.success-btn {
+    background-color: var(--success-color);
+}
+
+/* ==========================================================================
+   HOME SCREEN (Inventory List)
+   ========================================================================== */
+.action-bar-right {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+/* ==========================================================================
+   INVENTORIES HUB SCREEN
+   ========================================================================== */
 .inventories-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
@@ -168,7 +205,9 @@
     font-weight: bold;
 }
 
-/* --- LoginScreen --- */
+/* ==========================================================================
+   LOGIN SCREEN
+   ========================================================================== */
 .login-container {
     height: 80vh;
     display: flex;
@@ -219,7 +258,9 @@
     opacity: 0.9;
 }
 
-/* --- ProductDetailScreen, ProfileScreen y SupportScreen --- */
+/* ==========================================================================
+   DETAIL CARD SHARED WIDGET (ProductDetail, Profile, Support)
+   ========================================================================== */
 .detail-card {
     background-color: var(--white);
     padding: clamp(15px, 5vw, 30px);
@@ -228,6 +269,9 @@
     border: 1px solid var(--border-color);
 }
 
+/* ==========================================================================
+   PRODUCT DETAIL SCREEN
+   ========================================================================== */
 .detail-title {
     margin-bottom: 20px;
     font-size: 2rem;
@@ -285,28 +329,9 @@
     margin-top: 20px;
 }
 
-.flex-1 {
-    flex: 1;
-    text-align: center;
-}
-
-.danger-btn {
-    background-color: #dc3545;
-    color: white;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-weight: bold;
-    padding: 14px;
-    flex: 1;
-    transition: opacity 0.3s;
-}
-
-.danger-btn:hover {
-    opacity: 0.9;
-}
-
-/* --- ProfileScreen --- */
+/* ==========================================================================
+   PROFILE SCREEN
+   ========================================================================== */
 .avatar-container {
     display: flex;
     flex-direction: column;
@@ -329,11 +354,9 @@
     font-weight: bold;
 }
 
-.submit-btn.success-btn {
-    background-color: var(--success-color);
-}
-
-/* --- SupportScreen --- */
+/* ==========================================================================
+   SUPPORT SCREEN
+   ========================================================================== */
 .support-card {
     text-align: center;
     padding: 50px 30px;
@@ -383,12 +406,10 @@
     opacity: 0.9;
 }
 
-/* =========================================
-   RESPONSIVE SCREENS (NUEVO)
-   ========================================= */
+/* ==========================================================================
+   RESPONSIVE DESIGN (Media Queries)
+   ========================================================================== */
 @media (max-width: 768px) {
-
-    /* En tablets y móviles, centramos el botón de acción principal */
     .action-bar-right {
         justify-content: center;
     }

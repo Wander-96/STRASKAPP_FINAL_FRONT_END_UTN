@@ -5,7 +5,7 @@ export const initialInventory = [
         weight: 0.7,
         price: 2500,
         quantity: 10,
-        image: "/collar-neural.png", /* <-- CORREGIDO: Quitamos /public */
+        image: "/collar-neural.png", 
         description: "Cadena plateada con colgante oscuro de diseño tribal puntiagudo y simétrico."
     },
     {
@@ -14,7 +14,7 @@ export const initialInventory = [
         weight: 0.5,
         price: 1500,
         quantity: 5,
-        image: "/ear-cuff.png", /* <-- CORREGIDO */
+        image: "/ear-cuff.png", 
         description: "Pendientes tipo cuff en forma de “C”, gruesos y pulidos, con acabado metálico brillante."
     },
     {
@@ -23,7 +23,7 @@ export const initialInventory = [
         weight: 0.8,
         price: 2800,
         quantity: 50,
-        image: "/gargantilla.png", /* <-- CORREGIDO */
+        image: "/gargantilla.png", 
         description: "Choker de cuero negro con herrajes plateados y dije central en forma de cruz estilizada."
     },
     {
@@ -32,7 +32,7 @@ export const initialInventory = [
         weight: 0.5,
         price: 1500,
         quantity: 2,
-        image: "/ring-bullet.png", /* <-- CORREGIDO */
+        image: "/ring-bullet.png", 
         description: "Anillo ancho plateado con una bala metálica como elemento decorativo vertical."
     },
     {
@@ -41,7 +41,7 @@ export const initialInventory = [
         weight: 0.3,
         price: 1700,
         quantity: 15,
-        image: "/ring-jaws.png", /* <-- CORREGIDO */
+        image: "/ring-jaws.png", 
         description: "Anillo plateado con dos puntas largas y afiladas de colmillos."
     }
 ];

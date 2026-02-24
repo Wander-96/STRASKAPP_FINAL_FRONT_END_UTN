@@ -1,6 +1,6 @@
-/* =========================================
-   VARIABLES Y RESETEO
-   ========================================= */
+/* ==========================================================================
+   GLOBAL VARIABLES & RESET
+   ========================================================================== */
 :root {
     --brand-color: #333947;
     --success-color: #2b6155;
@@ -35,7 +35,6 @@ body {
     transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Transiciones globales */
 .navbar,
 .sidebar,
 .product-card,
@@ -47,9 +46,33 @@ body {
     transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
 }
 
-/* =========================================
-   NAVBAR Y NOTIFICACIONES
-   ========================================= */
+/* ==========================================================================
+   LAYOUT CONTAINERS
+   ========================================================================== */
+.app-container {
+    padding: 30px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 2000px;
+    margin: 0 auto;
+}
+
+.home-screen {
+    width: 100%;
+}
+
+.not-found {
+    text-align: center;
+    width: 100%;
+    padding-top: 50px;
+    color: var(--text-dark);
+}
+
+/* ==========================================================================
+   NAVIGATION BAR
+   ========================================================================== */
 .navbar {
     width: 100%;
     height: var(--navbar-height);
@@ -79,7 +102,6 @@ body {
     gap: 10px;
     margin-left: 10px;
     text-decoration: none;
-    /* NUEVO: Protege el logo manteniéndolo siempre encima del buscador flotante */
     position: relative;
     z-index: 1001;
 }
@@ -100,6 +122,154 @@ body {
     margin-left: 15px;
 }
 
+/* --- Search Component --- */
+.search-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.nav-search-input {
+    width: 0;
+    opacity: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    transition: all 0.3s ease;
+    pointer-events: none;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+}
+
+.nav-search-input.active {
+    width: 220px;
+    opacity: 1;
+    pointer-events: auto;
+    padding: 8px 15px;
+    margin-left: 10px;
+    background-color: var(--bg-light);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    outline: none;
+}
+
+/* --- Theme Toggle Component --- */
+.theme-toggle {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    margin-right: 15px;
+    color: var(--text-dark);
+}
+
+.theme-icon {
+    font-size: 1rem;
+    margin-right: 6px;
+}
+
+.toggle-track {
+    width: 42px;
+    height: 22px;
+    background-color: #ccc;
+    border-radius: 22px;
+    position: relative;
+    transition: background-color 0.3s ease;
+}
+
+.toggle-track.dark {
+    background-color: var(--brand-color);
+}
+
+.toggle-thumb {
+    width: 18px;
+    height: 18px;
+    background-color: #fff;
+    border-radius: 50%;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.3s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+.toggle-thumb.active {
+    transform: translateX(20px);
+}
+
+/* ==========================================================================
+   SIDEBAR MENU
+   ========================================================================== */
+.sidebar-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+    z-index: 2000;
+}
+
+.sidebar-overlay.open {
+    visibility: visible;
+    opacity: 1;
+}
+
+.sidebar {
+    width: 280px;
+    height: 100%;
+    background-color: var(--white);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    padding: 25px 20px;
+    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
+}
+
+.sidebar-overlay.open .sidebar {
+    transform: translateX(0);
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 15px;
+}
+
+.sidebar-title {
+    color: var(--brand-color);
+    font-family: 'Cinzel', serif;
+}
+
+.sidebar-links {
+    list-style: none;
+}
+
+.sidebar-links li a {
+    display: block;
+    padding: 12px 15px;
+    margin-bottom: 5px;
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    border-radius: 8px;
+    transition: background-color 0.2s;
+}
+
+.sidebar-links li a:hover {
+    background-color: var(--bg-light);
+    color: var(--brand-color);
+}
+
+/* ==========================================================================
+   UI COMPONENTS & UTILITIES
+   ========================================================================== */
 .icon-btn {
     background: none;
     border: none;
@@ -189,173 +359,26 @@ body {
     padding: 15px 0;
 }
 
-.search-container {
-    position: relative;
-    display: flex;
-    align-items: center;
-}
-
-.nav-search-input {
-    width: 0;
-    opacity: 0;
-    padding: 0;
-    border: none;
-    background: transparent;
-    transition: all 0.3s ease;
-    pointer-events: none;
-    color: var(--text-dark);
-    font-size: 0.95rem;
-}
-
-.nav-search-input.active {
-    width: 220px;
-    opacity: 1;
-    pointer-events: auto;
-    padding: 8px 15px;
-    margin-left: 10px;
-    background-color: var(--bg-light);
-    border: 1px solid var(--border-color);
-    border-radius: 20px;
-    outline: none;
-}
-
-.theme-toggle {
-    background: none;
-    border: none;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    margin-right: 15px;
-    color: var(--text-dark);
-}
-
-.theme-icon {
-    font-size: 1rem;
-    margin-right: 6px;
-}
-
-.toggle-track {
-    width: 42px;
-    height: 22px;
-    background-color: #ccc;
-    border-radius: 22px;
-    position: relative;
-    transition: background-color 0.3s ease;
-}
-
-.toggle-track.dark {
+.submit-btn {
     background-color: var(--brand-color);
-}
-
-.toggle-thumb {
-    width: 18px;
-    height: 18px;
-    background-color: #fff;
-    border-radius: 50%;
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    transition: transform 0.3s ease;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
-}
-
-.toggle-thumb.active {
-    transform: translateX(20px);
-}
-
-/* =========================================
-   SIDEBAR (MENÚ LATERAL)
-   ========================================= */
-.sidebar-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
+    color: white;
+    padding: 14px 28px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
     width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    visibility: hidden;
-    opacity: 0;
-    transition: opacity 0.3s ease, visibility 0.3s ease;
-    z-index: 2000;
+    transition: opacity 0.3s;
 }
 
-.sidebar-overlay.open {
-    visibility: visible;
-    opacity: 1;
+.submit-btn:hover {
+    opacity: 0.9;
 }
 
-.sidebar {
-    width: 280px;
-    height: 100%;
-    background-color: var(--white);
-    transform: translateX(-100%);
-    transition: transform 0.3s ease;
-    padding: 25px 20px;
-    box-shadow: 4px 0 15px rgba(0, 0, 0, 0.05);
-}
-
-.sidebar-overlay.open .sidebar {
-    transform: translateX(0);
-}
-
-.sidebar-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 30px;
-    border-bottom: 1px solid var(--border-color);
-    padding-bottom: 15px;
-}
-
-.sidebar-title {
-    color: var(--brand-color);
-    font-family: 'Cinzel', serif;
-}
-
-.sidebar-links {
-    list-style: none;
-}
-
-.sidebar-links li a {
-    display: block;
-    padding: 12px 15px;
-    margin-bottom: 5px;
-    text-decoration: none;
-    color: var(--text-dark);
-    font-weight: 500;
-    border-radius: 8px;
-    transition: background-color 0.2s;
-}
-
-.sidebar-links li a:hover {
-    background-color: var(--bg-light);
-    color: var(--brand-color);
-}
-
-/* =========================================
-   LAYOUT PRINCIPAL
-   ========================================= */
-.app-container {
-    padding: 30px 15px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-    max-width: 2000px;
-    margin: 0 auto;
-}
-
-.home-screen {
-    width: 100%;
-}
-
-.not-found {
-    text-align: center;
-    width: 100%;
-    padding-top: 50px;
-    color: var(--text-dark);
-}
-
+/* ==========================================================================
+   PRODUCT CARDS & GRID
+   ========================================================================== */
 .stats-panel {
     background-color: var(--white);
     border-left: 5px solid var(--brand-color);
@@ -369,9 +392,6 @@ body {
     gap: 15px;
 }
 
-/* =========================================
-   GRILLA Y TARJETAS
-   ========================================= */
 .product-list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
@@ -458,26 +478,9 @@ body {
     margin-top: 5px;
 }
 
-/* =========================================
-   BOTONES Y FORMULARIOS GLOBALES
-   ========================================= */
-.submit-btn {
-    background-color: var(--brand-color);
-    color: white;
-    padding: 14px 28px;
-    border: none;
-    border-radius: 6px;
-    cursor: pointer;
-    font-size: 1rem;
-    font-weight: bold;
-    width: 100%;
-    transition: opacity 0.3s;
-}
-
-.submit-btn:hover {
-    opacity: 0.9;
-}
-
+/* ==========================================================================
+   FORMS
+   ========================================================================== */
 .inventory-form {
     background-color: var(--white);
     padding: 30px;
@@ -508,15 +511,13 @@ body {
     color: var(--text-dark);
 }
 
-
-/* =========================================
-   UTILERÍAS RESPONSIVE (NUEVO)
-   ========================================= */
+/* ==========================================================================
+   RESPONSIVE DESIGN: MOBILE UTILITIES & LAYOUT
+   ========================================================================== */
 .mobile-only {
     display: none;
 }
 
-/* Estilos para el Perfil/Tema dentro del Sidebar */
 .sidebar-mobile-extras {
     flex-direction: column;
     gap: 20px;
@@ -553,13 +554,7 @@ body {
     margin-top: 5px;
 }
 
-
-/* =========================================
-   RESPONSIVE (MÓVILES Y TABLETS)
-   ========================================= */
 @media (max-width: 768px) {
-
-    /* Prevención del scroll horizontal fantasma */
     body {
         overflow-x: hidden;
         width: 100%;
@@ -581,7 +576,6 @@ body {
         height: 200px;
     }
 
-    /* Ocultamos el perfil/tema/campana desde los 768px */
     .desktop-only {
         display: none !important;
     }
@@ -590,7 +584,6 @@ body {
         display: flex;
     }
 
-    /* MAGIA DEL BUSCADOR FLOTANTE PARA MÓVILES */
     .search-container {
         position: static;
     }
@@ -600,7 +593,6 @@ body {
         top: 50%;
         transform: translateY(-50%);
         right: 50px;
-        /* CAMBIO CLAVE: Aumentamos a 120px para no tapar el logo de la marca */
         left: 120px;
         width: auto;
         background-color: var(--bg-light);
@@ -612,7 +604,6 @@ body {
     }
 }
 
-/* Breakpoint extra para celulares pequeños (320px - 480px) */
 @media (max-width: 480px) {
     .app-container {
         padding: 15px 10px;

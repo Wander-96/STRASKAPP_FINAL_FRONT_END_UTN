@@ -8,7 +8,14 @@ export default function EditProductScreen() {
     const navigate = useNavigate();
     const { products, updateProduct } = useContext(InventoryContext);
 
-    const [formData, setFormData] = useState({ name: '', weight: '', price: '', quantity: '', description: '', image: '' });
+    const [formData, setFormData] = useState({
+        name: '',
+        weight: '',
+        price: '',
+        quantity: '',
+        description: '',
+        image: ''
+    });
 
     useEffect(() => {
         const productToEdit = products.find(p => String(p.id) === String(id));
@@ -48,18 +55,22 @@ export default function EditProductScreen() {
                         <label htmlFor="name">Nombre del Producto</label>
                         <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} required />
                     </div>
+
                     <div className="form-group">
                         <label>Peso (kg)</label>
                         <input type="number" name="weight" min="0" step="0.01" value={formData.weight} onChange={handleChange} required />
                     </div>
+
                     <div className="form-group">
                         <label>Cantidad en stock</label>
                         <input type="number" name="quantity" min="0" step="1" value={formData.quantity} onChange={handleChange} required />
                     </div>
+
                     <div className="form-group">
                         <label>Precio unitario ($)</label>
                         <input type="number" name="price" min="0" step="0.01" value={formData.price} onChange={handleChange} required />
                     </div>
+
                     <div className="form-group">
                         <label>Cambiar Foto</label>
                         <input type="file" accept="image/*" onChange={handleImageChange} className="file-input" />

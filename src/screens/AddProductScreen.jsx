@@ -7,7 +7,14 @@ export default function AddProductScreen() {
     const { addProduct } = useContext(InventoryContext);
     const navigate = useNavigate();
 
-    const [formData, setFormData] = useState({ name: '', weight: '', price: '', quantity: 1, description: '', image: '' });
+    const [formData, setFormData] = useState({
+        name: '',
+        weight: '',
+        price: '',
+        quantity: 1,
+        description: '',
+        image: ''
+    });
 
     const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
 
@@ -42,18 +49,22 @@ export default function AddProductScreen() {
                         <label htmlFor="name">Nombre del Producto</label>
                         <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} required />
                     </div>
+
                     <div className="form-group">
                         <label htmlFor="quantity">Cantidad inicial</label>
                         <input type="number" id="quantity" name="quantity" min="0" step="1" value={formData.quantity} onChange={handleChange} required />
                     </div>
+
                     <div className="form-group">
                         <label htmlFor="weight">Peso (kg)</label>
                         <input type="number" id="weight" name="weight" min="0" step="0.01" value={formData.weight} onChange={handleChange} required />
                     </div>
+
                     <div className="form-group">
                         <label htmlFor="price">Precio unitario ($)</label>
                         <input type="number" id="price" name="price" min="0" step="0.01" value={formData.price} onChange={handleChange} required />
                     </div>
+
                     <div className="form-group">
                         <label htmlFor="image">Foto del Producto</label>
                         <input type="file" id="image" accept="image/*" onChange={handleImageChange} className="file-input" />

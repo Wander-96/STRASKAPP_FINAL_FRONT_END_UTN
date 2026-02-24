@@ -1,19 +1,17 @@
-/* =========================================
+/* ==========================================================================
    COMPONENT: PRODUCT CARD
-   ========================================= */
+   ========================================================================== */
 
-/* Clases dinámicas para el estado del inventario */
+/* --- Inventory Status --- */
 .card-title.in-stock {
     color: var(--success-color);
-    /* Verde / Tu color de éxito */
 }
 
 .card-title.out-of-stock {
     color: var(--brand-color);
-    /* Color de marca / Sin stock */
 }
 
-/* Tipografía del footer de la tarjeta */
+/* --- Footer Typography --- */
 .subtotal-label {
     font-size: 0.8rem;
     color: #888;
@@ -23,7 +21,7 @@
     font-size: 1.3rem;
 }
 
-/* Opcional: Estilo para el "Ver +" (como buena práctica UX) */
+/* --- Interactions --- */
 .view-more {
     font-size: 0.9rem;
     font-weight: bold;

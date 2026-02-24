@@ -1,9 +1,9 @@
 import React from 'react';
 import '../styles/screens.css';
 
-// ==========================================
-// ÍCONOS MINIMALISTAS (SVG - OUTLINE)
-// ==========================================
+// ==========================================================================
+// SVG Icons
+// ==========================================================================
 const IconBigHeadphones = () => (
     <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--brand-color)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
@@ -28,7 +28,6 @@ export default function SupportScreen() {
     return (
         <div className="centered-container narrow">
             <div className="detail-card support-card">
-                {/* Contenedor Flex para asegurar que el icono SVG se centre perfecto */}
                 <div className="support-icon" style={{ display: 'flex', justifyContent: 'center' }}>
                     <IconBigHeadphones />
                 </div>

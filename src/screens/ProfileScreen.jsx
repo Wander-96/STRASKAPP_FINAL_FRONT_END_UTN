@@ -2,9 +2,9 @@ import React, { useState, useContext } from 'react';
 import { InventoryContext } from '../context/InventoryContext';
 import '../styles/screens.css';
 
-// ==========================================
-// ÍCONOS MINIMALISTAS (SVG - OUTLINE)
-// ==========================================
+// ==========================================================================
+// SVG Icons
+// ==========================================================================
 const IconEdit = () => (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '8px' }}>
         <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
@@ -12,7 +12,6 @@ const IconEdit = () => (
     </svg>
 );
 
-// Agregamos también un icono minimalista para "Guardar"
 const IconSave = () => (
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: '8px' }}>
         <path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"></path>
@@ -85,7 +84,6 @@ export default function ProfileScreen() {
                     <button
                         onClick={toggleEdit}
                         className={`submit-btn mt-10 ${isEditing ? 'success-btn' : ''}`}
-                        /* Lógica Senior: Usamos Flexbox para alinear perfectamente el icono y el texto */
                         style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}
                     >
                         {isEditing ? (
