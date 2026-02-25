@@ -6,6 +6,9 @@ export default function LoginScreen() {
     const navigate = useNavigate();
     const [user, setUser] = useState('');
 
+    const isDarkMode = localStorage.getItem('theme') === 'dark';
+    const logoSrc = isDarkMode ? "/logo-straska-negro.png" : "/logo-straska-blanco.png";
+
     const handleLogin = (e) => {
         e.preventDefault();
         navigate('/inventory');
@@ -14,7 +17,12 @@ export default function LoginScreen() {
     return (
         <div className="login-container">
             <div className="login-card">
-                <h2 className="login-title">Bienvenido al Inventario</h2>
+                <img
+                    src={logoSrc}
+                    alt="Straskapp Logo"
+                    style={{ height: '70px', objectFit: 'contain', marginBottom: '10px' }}
+                />
+                <h2 className="login-title">Bienvenido a Straskapp</h2>
                 <form onSubmit={handleLogin}>
                     <input
                         type="text"
