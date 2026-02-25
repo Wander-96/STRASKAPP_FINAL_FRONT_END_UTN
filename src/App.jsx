@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { Routes, Route, Link, useLocation } from 'react-router';
 import { InventoryContext, InventoryProvider } from './context/InventoryContext';
-
 // Screens
 import LoginScreen from './screens/LoginScreen';
 import HomeScreen from './screens/HomeScreen';
