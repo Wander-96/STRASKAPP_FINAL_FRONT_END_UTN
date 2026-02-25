@@ -3,16 +3,17 @@ import { initialInventory } from '../data/initialInventory';
 
 export const InventoryContext = createContext();
 
-// ==========================================================================
-// Custom Hook: LocalStorage Management
-// ==========================================================================
+/* ==========================================================================
+   CUSTOM HOOK: useLocalStorage
+   Handles persistence of state in the browser's local storage.
+   ========================================================================== */
 function useLocalStorage(key, initialValue) {
     const [storedValue, setStoredValue] = useState(() => {
         try {
             const item = window.localStorage.getItem(key);
             return item ? JSON.parse(item) : initialValue;
         } catch (error) {
-            console.warn(`Error reading localStorage key: ${key}`, error);
+            console.error(`Error reading localStorage key: ${key}`, error);
             return initialValue;
         }
     });
@@ -21,19 +22,27 @@ function useLocalStorage(key, initialValue) {
         try {
             window.localStorage.setItem(key, JSON.stringify(storedValue));
         } catch (error) {
-            console.warn(`Error saving to localStorage key: ${key}`, error);
+            console.error(`Error saving to localStorage key: ${key}`, error);
         }
     }, [key, storedValue]);
 
     return [storedValue, setStoredValue];
 }
 
-// ==========================================================================
-// Provider Component
-// ==========================================================================
+/* ==========================================================================
+   PROVIDER COMPONENT
+   ========================================================================== */
 export const InventoryProvider = ({ children }) => {
-    // --- Persistent Global State ---
-    const [products, setProducts] = useLocalStorage('inventario_pareja', initialInventory);
+    // --- Global Persistent State ---
+    const [inventories, setInventories] = useLocalStorage('straskapp_inventories', [
+        {
+            id: 'default-1',
+            name: 'Inventario Principal',
+            products: initialInventory
+        }
+    ]);
+
+    const [activeInventoryId, setActiveInventoryId] = useLocalStorage('straskapp_active_inv', 'default-1');
     const [profile, setProfile] = useLocalStorage('straskapp_profile', {
         name: 'Santiago Lago',
         email: 'santiago.lago4@gmail.com',
@@ -41,31 +50,75 @@ export const InventoryProvider = ({ children }) => {
         photo: 'https://github.com/Wander-96.png'
     });
 
-    // --- Volatile Global State ---
+    // --- Volatile State ---
     const [searchTerm, setSearchTerm] = useState('');
 
-    // --- Inventory Actions ---
+    // --- Derived Data (Active Inventory) ---
+    const activeInventory = inventories.find(inv => inv.id === activeInventoryId) || inventories[0];
+    const products = activeInventory ? activeInventory.products : [];
+
+    // --- Inventory Management Actions ---
+    const createInventory = (name) => {
+        const newInventory = {
+            id: Date.now().toString(),
+            name: name,
+            products: []
+        };
+        setInventories([...inventories, newInventory]);
+    };
+
+    const selectInventory = (id) => {
+        setActiveInventoryId(id);
+    };
+
+    // --- Product Management Actions (Applies to Active Inventory) ---
     const addProduct = (newProduct) => {
-        setProducts((prev) => [...prev, { ...newProduct, id: Date.now() }]);
+        const updatedInventories = inventories.map(inv => {
+            if (inv.id === activeInventoryId) {
+                return { ...inv, products: [...inv.products, { ...newProduct, id: Date.now().toString() }] };
+            }
+            return inv;
+        });
+        setInventories(updatedInventories);
     };
 
     const updateProduct = (id, updatedProduct) => {
-        setProducts((prev) =>
-            prev.map((p) => (String(p.id) === String(id) ? { ...updatedProduct, id: p.id } : p))
-        );
+        const updatedInventories = inventories.map(inv => {
+            if (inv.id === activeInventoryId) {
+                return {
+                    ...inv,
+                    products: inv.products.map(p => String(p.id) === String(id) ? { ...updatedProduct, id: p.id } : p)
+                };
+            }
+            return inv;
+        });
+        setInventories(updatedInventories);
     };
 
     const deleteProduct = (id) => {
-        setProducts((prev) => prev.filter((p) => String(p.id) !== String(id)));
+        const updatedInventories = inventories.map(inv => {
+            if (inv.id === activeInventoryId) {
+                return {
+                    ...inv,
+                    products: inv.products.filter(p => String(p.id) !== String(id))
+                };
+            }
+            return inv;
+        });
+        setInventories(updatedInventories);
     };
 
-    // --- Derived State Calculations ---
+    // --- Derived Metrics ---
     const totalWeight = products.reduce((acc, p) => acc + (Number(p.weight) * Number(p.quantity)), 0);
     const totalValue = products.reduce((acc, p) => acc + (Number(p.price) * Number(p.quantity)), 0);
     const totalQuantity = products.reduce((acc, p) => acc + Number(p.quantity), 0);
 
     return (
         <InventoryContext.Provider value={{
+            inventories,
+            activeInventoryId,
+            createInventory,
+            selectInventory,
             products,
             addProduct,
             updateProduct,
