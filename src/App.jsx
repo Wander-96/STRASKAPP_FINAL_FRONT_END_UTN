@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useContext } from 'react';
-import { Routes, Route, Link } from 'react-router';
+import { Routes, Route, Link, useLocation } from 'react-router';
 import { InventoryContext, InventoryProvider } from './context/InventoryContext';
-
 // Screens
 import LoginScreen from './screens/LoginScreen';
 import HomeScreen from './screens/HomeScreen';
@@ -14,9 +13,9 @@ import SupportScreen from './screens/SupportScreen';
 
 import './App.css';
 
-// ==========================================
+// ==========================================================================
 // Assets: UI Icons (SVG)
-// ==========================================
+// ==========================================================================
 const IconMenu = () => <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>;
 const IconBell = () => <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>;
 const IconSearch = () => <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>;
@@ -28,6 +27,7 @@ const IconHeadphones = () => <svg width="20" height="20" viewBox="0 0 24 24" fil
 
 function AppContent() {
   const { searchTerm, setSearchTerm, profile } = useContext(InventoryContext);
+  const location = useLocation();
 
   const [isDarkMode, setIsDarkMode] = useState(() => localStorage.getItem('theme') === 'dark');
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -44,132 +44,139 @@ function AppContent() {
     }
   }, [isDarkMode]);
 
+  const isLoginScreen = location.pathname === '/';
+
   return (
     <div className="app-wrapper">
-      {/* ==========================================
+
+      {/* ==========================================================================
           TOP NAVIGATION BAR
-          ========================================== */}
-      <nav className="navbar">
-        <div className="nav-left">
-          <button className="icon-btn" onClick={() => setIsSidebarOpen(true)}>
-            <IconMenu />
-          </button>
+          ========================================================================== */}
+      {!isLoginScreen && (
+        <nav className="navbar">
+          <div className="nav-left">
+            <button className="icon-btn" onClick={() => setIsSidebarOpen(true)}>
+              <IconMenu />
+            </button>
 
-          <Link to="/inventories" className="brand-container">
-            <img
-              src={isDarkMode ? "/logo-straska-negro.png" : "/logo-straska-blanco.png"}
-              alt="Straskapp Logo"
-              className="nav-logo"
-            />
-            <span className="brand-name">Straskapp</span>
-          </Link>
-        </div>
-
-        <div className="nav-right">
-          <button className="theme-toggle desktop-only" onClick={() => setIsDarkMode(!isDarkMode)} aria-label="Alternar tema">
-            {isDarkMode ? <IconMoon /> : <IconSun />}
-            <div className={`toggle-track ${isDarkMode ? 'dark' : ''}`}>
-              <div className={`toggle-thumb ${isDarkMode ? 'active' : ''}`}></div>
-            </div>
-          </button>
-
-          <div className="nav-icons">
-            <Link to="/profile" className="profile-circle clean-link desktop-only">
-              <img src={profile.photo} alt="Mi Perfil" className="nav-profile-img" />
-            </Link>
-
-            <div className="notification-wrapper desktop-only">
-              <button className="icon-btn notification-btn" onClick={() => setShowNotifications(!showNotifications)}>
-                <IconBell />
-                <span className="notification-dot"></span>
-              </button>
-
-              {showNotifications && (
-                <div className="dropdown-menu">
-                  <h4 className="dropdown-header">Notificaciones</h4>
-                  <p className="dropdown-text">No tienes nuevas notificaciones.</p>
-                </div>
-              )}
-            </div>
-
-            <div className="search-container">
-              <button className="icon-btn" onClick={() => setShowSearch(!showSearch)}>
-                <IconSearch />
-              </button>
-              <input
-                type="text"
-                className={`nav-search-input ${showSearch ? 'active' : ''}`}
-                placeholder="Buscar producto..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+            <Link to="/inventories" className="brand-container">
+              <img
+                src={isDarkMode ? "/logo-straska-negro.png" : "/logo-straska-blanco.png"}
+                alt="Straskapp Logo"
+                className="nav-logo"
               />
-            </div>
-          </div>
-        </div>
-      </nav>
-
-      {/* ==========================================
-          SIDEBAR NAVIGATION (MOBILE & DESKTOP)
-          ========================================== */}
-      <div className={`sidebar-overlay ${isSidebarOpen ? 'open' : ''}`} onClick={() => setIsSidebarOpen(false)}>
-        <aside className="sidebar" onClick={(e) => e.stopPropagation()}>
-          <div className="sidebar-header">
-            <h3 className="sidebar-title">STRASKAPP</h3>
-            <button className="icon-btn" onClick={() => setIsSidebarOpen(false)}>✕</button>
-          </div>
-
-          <div className="sidebar-mobile-extras mobile-only">
-            <Link to="/profile" className="sidebar-profile-link" onClick={() => setIsSidebarOpen(false)}>
-              <img src={profile.photo} alt="Mi Perfil" className="sidebar-avatar" />
-              <span>Mi Perfil</span>
+              <span className="brand-name">Straskapp</span>
             </Link>
+          </div>
 
-            <div onClick={() => setShowNotifications(!showNotifications)} className="sidebar-profile-link" style={{ cursor: 'pointer' }}>
-              <div style={{ position: 'relative', display: 'flex' }}>
-                <IconBell />
-                <span className="notification-dot" style={{ right: '6px', top: '-2px' }}></span>
-              </div>
-              <span>Notificaciones</span>
-            </div>
-            {showNotifications && (
-              <div style={{ paddingLeft: '44px', fontSize: '0.85rem', color: 'var(--text-dark)', marginTop: '-10px' }}>
-                No tienes nuevas notificaciones.
-              </div>
-            )}
-
-            <button className="theme-toggle sidebar-theme" onClick={() => setIsDarkMode(!isDarkMode)}>
+          <div className="nav-right">
+            <button className="theme-toggle desktop-only" onClick={() => setIsDarkMode(!isDarkMode)} aria-label="Alternar tema">
               {isDarkMode ? <IconMoon /> : <IconSun />}
-              <span style={{ marginLeft: '4px', fontSize: '1rem', fontWeight: '500' }}>Modo {isDarkMode ? 'Oscuro' : 'Claro'}</span>
-              <div className={`toggle-track ${isDarkMode ? 'dark' : ''}`} style={{ marginLeft: 'auto' }}>
+              <div className={`toggle-track ${isDarkMode ? 'dark' : ''}`}>
                 <div className={`toggle-thumb ${isDarkMode ? 'active' : ''}`}></div>
               </div>
             </button>
-            <hr className="sidebar-divider" />
+
+            <div className="nav-icons">
+              <Link to="/profile" className="profile-circle clean-link desktop-only">
+                <img src={profile.photo} alt="Mi Perfil" className="nav-profile-img" />
+              </Link>
+
+              <div className="notification-wrapper desktop-only">
+                <button className="icon-btn notification-btn" onClick={() => setShowNotifications(!showNotifications)}>
+                  <IconBell />
+                  <span className="notification-dot"></span>
+                </button>
+
+                {showNotifications && (
+                  <div className="dropdown-menu">
+                    <h4 className="dropdown-header">Notificaciones</h4>
+                    <p className="dropdown-text">No tienes nuevas notificaciones.</p>
+                  </div>
+                )}
+              </div>
+
+              <div className="search-container">
+                <button className="icon-btn" onClick={() => setShowSearch(!showSearch)}>
+                  <IconSearch />
+                </button>
+                <input
+                  type="text"
+                  className={`nav-search-input ${showSearch ? 'active' : ''}`}
+                  placeholder="Buscar producto..."
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                />
+              </div>
+            </div>
           </div>
+        </nav>
+      )}
 
-          <ul className="sidebar-links">
-            <li>
-              <Link to="/inventories" onClick={() => setIsSidebarOpen(false)} style={{ display: 'flex', alignItems: 'center' }}>
-                <IconBox /> Inventarios
-              </Link>
-            </li>
-            <li>
-              <Link to="/profile" onClick={() => setIsSidebarOpen(false)} style={{ display: 'flex', alignItems: 'center' }}>
-                <IconUserSidebar /> Perfil
-              </Link>
-            </li>
-            <li>
-              <Link to="/support" onClick={() => setIsSidebarOpen(false)} style={{ display: 'flex', alignItems: 'center' }}>
-                <IconHeadphones /> Contacto y Soporte
-              </Link>
-            </li>
-          </ul>
-        </aside>
-      </div>
+      {/* ==========================================================================
+          SIDEBAR NAVIGATION (MOBILE & DESKTOP)
+          ========================================================================== */}
+      {!isLoginScreen && (
+        <div className={`sidebar-overlay ${isSidebarOpen ? 'open' : ''}`} onClick={() => setIsSidebarOpen(false)}>
+          <aside className="sidebar" onClick={(e) => e.stopPropagation()}>
+            <div className="sidebar-header">
+              <h3 className="sidebar-title">STRASKAPP</h3>
+              <button className="icon-btn" onClick={() => setIsSidebarOpen(false)}>✕</button>
+            </div>
 
-      {/* ==========================================
+            <div className="sidebar-mobile-extras mobile-only">
+              <Link to="/profile" className="sidebar-profile-link" onClick={() => setIsSidebarOpen(false)}>
+                <img src={profile.photo} alt="Mi Perfil" className="sidebar-avatar" />
+                <span>Mi Perfil</span>
+              </Link>
+
+              <div onClick={() => setShowNotifications(!showNotifications)} className="sidebar-profile-link" style={{ cursor: 'pointer' }}>
+                <div style={{ position: 'relative', display: 'flex' }}>
+                  <IconBell />
+                  <span className="notification-dot" style={{ right: '6px', top: '-2px' }}></span>
+                </div>
+                <span>Notificaciones</span>
+              </div>
+              {showNotifications && (
+                <div style={{ paddingLeft: '44px', fontSize: '0.85rem', color: 'var(--text-dark)', marginTop: '-10px' }}>
+                  No tienes nuevas notificaciones.
+                </div>
+              )}
+
+              <button className="theme-toggle sidebar-theme" onClick={() => setIsDarkMode(!isDarkMode)}>
+                {isDarkMode ? <IconMoon /> : <IconSun />}
+                <span style={{ marginLeft: '4px', fontSize: '1rem', fontWeight: '500' }}>Modo {isDarkMode ? 'Oscuro' : 'Claro'}</span>
+                <div className={`toggle-track ${isDarkMode ? 'dark' : ''}`} style={{ marginLeft: 'auto' }}>
+                  <div className={`toggle-thumb ${isDarkMode ? 'active' : ''}`}></div>
+                </div>
+              </button>
+              <hr className="sidebar-divider" />
+            </div>
+
+            <ul className="sidebar-links">
+              <li>
+                <Link to="/inventories" onClick={() => setIsSidebarOpen(false)} style={{ display: 'flex', alignItems: 'center' }}>
+                  <IconBox /> Inventarios
+                </Link>
+              </li>
+              <li>
+                <Link to="/profile" onClick={() => setIsSidebarOpen(false)} style={{ display: 'flex', alignItems: 'center' }}>
+                  <IconUserSidebar /> Perfil
+                </Link>
+              </li>
+              <li>
+                <Link to="/support" onClick={() => setIsSidebarOpen(false)} style={{ display: 'flex', alignItems: 'center' }}>
+                  <IconHeadphones /> Contacto y Soporte
+                </Link>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      )}
+
+      {/* ==========================================================================
           MAIN CONTENT / ROUTER
-          ========================================== */}
+          ========================================================================== */}
       <main className="app-container">
         <Routes>
           <Route path="/" element={<LoginScreen />} />
