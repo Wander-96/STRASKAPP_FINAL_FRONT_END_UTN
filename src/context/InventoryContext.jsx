@@ -67,6 +67,22 @@ export const InventoryProvider = ({ children }) => {
         setInventories([...inventories, newInventory]);
     };
 
+    const deleteInventory = (id) => {
+        // Prevent deletion if it's the last remaining inventory
+        if (inventories.length <= 1) {
+            alert('No puedes eliminar tu único inventario. Crea uno nuevo antes de eliminar este.');
+            return;
+        }
+
+        const updatedInventories = inventories.filter(inv => inv.id !== id);
+        setInventories(updatedInventories);
+
+        // If the deleted inventory was the active one, fallback to the first available
+        if (activeInventoryId === id) {
+            setActiveInventoryId(updatedInventories[0].id);
+        }
+    };
+
     const selectInventory = (id) => {
         setActiveInventoryId(id);
     };
@@ -118,6 +134,7 @@ export const InventoryProvider = ({ children }) => {
             inventories,
             activeInventoryId,
             createInventory,
+            deleteInventory,
             selectInventory,
             products,
             addProduct,

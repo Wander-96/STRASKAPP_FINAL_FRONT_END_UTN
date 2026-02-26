@@ -10,6 +10,7 @@
     --border-color: #e0e0e0;
     --navbar-height: 70px;
     --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --card-title-color: #2b6155;
 }
 
 body.dark-mode {
@@ -19,6 +20,7 @@ body.dark-mode {
     --border-color: #2a2d35;
     --brand-color: #949baf;
     --card-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    --card-title-color: #4dd0e1;
 }
 
 * {
@@ -452,6 +454,8 @@ body {
     -webkit-line-clamp: 1;
     -webkit-box-orient: vertical;
     overflow: hidden;
+    color: var(--card-title-color);
+    transition: color 0.3s ease;
 }
 
 .card-details {

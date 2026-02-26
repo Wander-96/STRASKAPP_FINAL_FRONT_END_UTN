@@ -4,7 +4,7 @@
 
 /* --- Inventory Status --- */
 .card-title.in-stock {
-    color: var(--success-color);
+    color: var(--card-title-color);
 }
 
 .card-title.out-of-stock {
