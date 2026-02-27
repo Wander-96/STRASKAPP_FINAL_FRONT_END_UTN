@@ -23,7 +23,7 @@ Durante el desarrollo de Straskapp, me encontré con diversos retos técnicos qu
    * **Solución:** Refactoricé la estructura HTML y el CSS de los componentes para transicionar hacia un diseño modular. Oculté barras de navegación en pantallas de inicio de sesión (`useLocation`) y ajusté las tarjetas para priorizar la lectura rápida de datos (stock, precios, pesos) por encima de lo visual.
 
    
-🔗 **[Ver Demo en Vivo](https://app-inventario-utn-final.vercel.app/)**
+🔗 **[Ver Demo en Vivo](https://straskapp-final-front-end-utn.vercel.app/)**
 
 ## ✨ Características Principales
 
